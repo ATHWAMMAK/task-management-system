@@ -8,32 +8,29 @@ tasks = []
 
 
 def add_task(title, description, due_date):
-    if not validate_task_title(title):
-        print("Error: invalid task title.")
-        return False
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
 
-    if not validate_task_description(description):
-        print("Error: invalid task description.")
-        return False
-
-    if not validate_due_date(due_date):
-        print("Error: invalid due date.")
+    except ValueError as error:
+        print(f"Error: {error}")
         return False
 
     task = {
         "title": title,
         "description": description,
         "due_date": due_date,
-        "completed": False,
+        "completed": False
     }
 
     tasks.append(task)
-    print(f"Task '{title}' added.")
+    print("Task added successfully!")
     return True
 
 def mark_task_as_complete(index, tasks=tasks):
-    if 0 <= index < len(tasks):
-        tasks[index]["completed"] = True
+    if 1 <= index <= len(tasks):
+        tasks[index - 1]["completed"] = True
         print("Task marked as complete!")
     else:
         print("Invalid task index")
